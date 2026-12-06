@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robosim"
+version = "0.1.0"
+description = "2D mobile-robot simulator with LIDAR, A* planning and pure-pursuit path following."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kleberson Duarte" }]
+keywords = ["robotics", "simulation", "path-planning", "a-star", "pure-pursuit", "lidar"]
+dependencies = [
+    "pygame-ce>=2.5",
+]
+
+[project.scripts]
+robosim = "robosim.app:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robosim"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
